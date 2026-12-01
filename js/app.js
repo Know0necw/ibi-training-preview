@@ -33,7 +33,7 @@
   function quizFor(m) { var q = QUIZZES[m.id]; return q && q.questions && q.questions.length ? q : null; }
   function isDone(m) { var t = me(); return !!(t && t.modules && t.modules[m.id] && t.modules[m.id].completedAt); }
   function best(m) { var t = me(); var r = t && t.modules && t.modules[m.id]; return r && r.bestScore != null ? r.bestScore : null; }
-  function quizModules() { return MODULES.filter(function (m) { return !!quizFor(m); }); }
+  function quizModules() { return MODULES.filter(function (m) { return !m.external && !!quizFor(m); }); }
   function minutesText(m) { return m.minutes == null ? "" : String(m.minutes); }
   function sectionName(sid) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].id === sid) return SECTIONS[i].title; return ""; }
   function sectionMods(sid) { return MODULES.filter(function (m) { return m.section === sid; }); }
@@ -55,6 +55,7 @@
     var h = "";
     if (isDone(m)) h += "<span class='tag done'>Completed</span>";
     if (m.restricted) h += "<span class='tag lock'>Restricted</span>";
+    if (m.external) h += "<span class='tag ext'>Outside course</span>";
     if (m.video) h += "<span class='tag video'>Video</span>";
     else if (m.videoPending) h += "<span class='tag coming'>Video coming</span>";
     if (quizFor(m)) h += "<span class='tag quiz'>Quiz" + (QUIZZES[m.id].draft ? " (draft)" : "") + "</span>";
@@ -130,12 +131,15 @@
     var q = quizFor(m), r = me() ? rec(m.id) : null;
     var idx = MODULES.indexOf(m), next = MODULES[idx + 1], prev = MODULES[idx - 1];
     var h = "<p class='small'><a href='#/modules'>&larr; All modules</a></p><div class='card'>" + tags(m) +
-      "<h1 style='margin-top:6px'>" + esc(m.num) + ". " + esc(m.title) + "</h1>" +
-      "<p class='muted small'>Training Log line: " + esc(m.logLabel || m.title) + (m.minutes != null ? " &middot; " + m.minutes + " minutes" : "") + (m.source ? " &middot; Source: " + esc(m.source) : "") + "</p>";
+      "<h1 style='margin-top:6px'>" + (m.external ? "" : esc(m.num) + ". ") + esc(m.title) + "</h1>" +
+      (m.external ? "<p class='muted small'>Outside course. Not on the IBI Training Log and not counted in the 49.6 hours." + (m.source ? " &middot; Source: " + esc(m.source) : "") + "</p>" :
+        "<p class='muted small'>Training Log line: " + esc(m.logLabel || m.title) + (m.minutes != null ? " &middot; " + m.minutes + " minutes" : "") + (m.source ? " &middot; Source: " + esc(m.source) : "") + "</p>");
     if (m.previewRemoved) {
-      h += "<div class='placeholder'><b>Available in the offline IBI copy</b>This module contains restricted company material. It is not included in the online preview.</div>";
+      h += "<div class='placeholder'><b>Available in the offline IBI copy</b>" + esc(m.previewNote || "This module contains restricted company material. It is not included in the online preview.") + "</div>";
     } else {
       if (m.objective) h += "<h3>Objective</h3><p>" + esc(m.objective) + "</p>";
+      if (m.externalUrl) h += "<div class='btn-row'><a class='btn gold' id='open-ext' href='" + esc(m.externalUrl) + "' target='_blank' rel='noopener'>Open the J. J. Keller course (new tab)</a></div>" +
+        "<p class='small muted'>This is J. J. Keller's licensed Hours of Service Training, shown exactly as J. J. Keller published it. Copyright 2020 J. J. Keller &amp; Associates, Inc. All rights reserved. It is not an IBI product. Its videos need to be present in the course folder (see the Help page).</p>";
       if (m.video) h += "<div class='video-wrap'><video id='vid' controls preload='metadata' src='" + esc(m.video) + "'" + (m.poster ? " poster='" + esc(m.poster) + "'" : "") + "></video></div>" + (m.videoLength ? "<p class='small muted'>Video length: " + esc(m.videoLength) + "</p>" : "");
       else if (m.poster) h += "<div class='video-wrap'><img src='" + esc(m.poster) + "' alt='Video still' style='width:100%;display:block'></div><p class='small muted'>The video plays in the offline IBI copy.</p>";
       else if (m.videoPending) h += "<div class='placeholder'><b>Video coming</b>" + esc(m.videoPending) + "</div>";
@@ -214,7 +218,7 @@
 
   /* ---------- Training Log ---------- */
   function officialSections() { return SECTIONS.filter(function (s) { return s.page === 1 || s.page === 2; }); }
-  function officialMods() { return MODULES.filter(function (m) { return m.section !== "additional"; }); }
+  function officialMods() { return MODULES.filter(function (m) { return m.section !== "additional" && !m.external; }); }
   function sectionMinutes(sid) {
     return sectionMods(sid).reduce(function (n, m) { return n + (m.minutes || 0); }, 0);
   }
@@ -299,6 +303,14 @@
       else line += "not started";
       lines.push(line);
     });
+    var jj = sectionMods("jjk").filter(function (m) { return !!quizFor(m); });
+    if (jj.length) {
+      lines.push("", "J. J. Keller: Hours of Service Training (outside course, not counted in the 49.6 hours)");
+      jj.forEach(function (m) {
+        var r = t.modules && t.modules[m.id];
+        lines.push("- " + m.title + ": " + (r && r.completedAt ? "completed " + fmtDate(r.completedAt) + (r.bestScore != null ? ", best " + r.bestScore + "%" : "") : r && r.attempts && r.attempts.length ? "not yet passed, best " + r.bestScore + "%" : "not started"));
+      });
+    }
     lines.push("", "Signed on screen: " + (t.signature ? "yes, " + fmtDate(t.signedDate + "T12:00:00") : "not yet"), "Generated " + fmtDate(new Date().toISOString()) + " by the IBI offline training app, version " + CFG.version + ".");
     return lines.join("\n");
   }
@@ -349,8 +361,8 @@
         "<div class='progress'><span style='width:" + p + "%'></span></div></div>";
     });
     h += "</div><p class='small muted'>Basics 10.8 hours plus Operational Policies 7.2 hours equal the official Basic classroom total of 18.0 hours.</p>";
-    groups().concat([{ id: "additional", title: "Additional IBI Training", sids: ["additional"], hours: null, minutes: 0 }]).forEach(function (g) {
-      h += "<div class='section-title'><h2>" + esc(g.title) + "</h2>" + (g.id === "additional" ? "<small>Not counted in the 49.6-hour total</small>" : "<small>" + g.hours + " h</small>") + "</div><div class='check-list'>";
+    groups().concat([{ id: "additional", title: "Additional IBI Training", sids: ["additional"], hours: null, minutes: 0 }, { id: "jjk", title: "J. J. Keller: Hours of Service Training", sids: ["jjk"], hours: null, minutes: 0 }]).forEach(function (g) {
+      h += "<div class='section-title'><h2>" + esc(g.title) + "</h2>" + (g.id === "additional" ? "<small>Not counted in the 49.6-hour total</small>" : g.id === "jjk" ? "<small>Licensed outside course. Not counted in the 49.6-hour total</small>" : "<small>" + g.hours + " h</small>") + "</div><div class='check-list'>";
       var rows = g.sids.reduce(function (a, sid) { return a.concat(sectionMods(sid)); }, []);
       rows.forEach(function (m) {
         var st = t ? statusOf(m) : "none", r = t && t.modules && t.modules[m.id];
@@ -538,6 +550,7 @@
   function viewHelp() {
     app.innerHTML = "<div class='card'><h1>Help</h1><h3>Saving your progress</h3><p>Progress is saved in this browser on this computer, under your employee ID. Use the same computer and browser to continue. Clearing the browser's data erases it.</p>" +
       "<h3>Videos</h3><p>Videos play from the <span class='kbd'>videos</span> folder next to this page. Use the full-screen button for a larger picture.</p>" +
+      (CFG.preview ? "" : "<h3>J. J. Keller course</h3><p>The J. J. Keller Hours of Service Training is a licensed outside course. It opens in a new tab from the J. J. Keller modules and runs from the <span class='kbd'>external/jjkeller-hos</span> folder. Its video files must be in <span class='kbd'>external/jjkeller-hos/jjk/pep</span>. If a video does not play, ask your administrator.</p>") +
       "<h3>Restricted modules</h3><p>Some modules cover company procedures and need a PIN from your trainer or Branch Manager.</p>" +
       "<h3>Sending your log</h3><p>Sign on screen, save the PDF, then use the email button and attach the PDF. Or print the log and sign it by hand.</p>" +
       "<h3>Questions</h3><p>Branch Manager: Robert \"Chad\" Smith, (801) 972-5764, rsmith@ibiarmored.com<br>Manager of Safety and Administration: Tom Kyrk, (609) 883-1100, tkyrk@ibiarmored.com</p>" +

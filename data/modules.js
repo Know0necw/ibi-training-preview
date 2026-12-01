@@ -66,6 +66,12 @@ window.IBI_SECTIONS = [
   "page": "addendum",
   "title": "Additional IBI Training",
   "hoursLabel": "Not counted in the official 49.6-hour totals"
+ },
+ {
+  "id": "jjk",
+  "page": "external",
+  "title": "J. J. Keller: Hours of Service Training",
+  "hoursLabel": "Available in the offline IBI copy"
  }
 ];
 window.IBI_TOTALS = {"rows":[{"label":"Basic classroom Total Time","value":"18.0"},{"label":"Electives Total Time","value":"7.58"},{"label":"Total Class Room Time","value":"25.6"},{"label":"Total Firearms Training Hours","value":"24"},{"label":"Total Training Hours","value":"49.6"}],"basicsMinutes":1080,"electivesMinutes":455};
@@ -80,6 +86,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -88,8 +95,8 @@ window.IBI_MODULES = [
   "title": "State Laws and Rules Applicable to Armored Cars",
   "logLabel": "State Laws and Rules applicable to Armored Cars",
   "minutes": 60,
-  "video": "videos/federal-reciprocity-act.mp4",
-  "poster": "img/federal-reciprocity-act.jpg",
+  "video": "videos/Federal Reciprocity Agreement.mp4",
+  "poster": "img/Federal Reciprocity Agreement.jpg",
   "videoLength": "3:47 (Federal Reciprocity Act)",
   "source": "IBI videos: Federal Armored Car Reciprocity Act; Utah Armored Car Rule (pending)",
   "videoPendingExtra": "IBI's video for this topic is in the Google Drive folder but is too large to load in this draft. It will be added after it is compressed.",
@@ -117,6 +124,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -129,6 +137,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -141,6 +150,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -149,8 +159,8 @@ window.IBI_MODULES = [
   "title": "Liability",
   "logLabel": "Liability",
   "minutes": 30,
-  "video": "videos/liability.mp4",
-  "poster": "img/liability.jpg",
+  "video": "videos/Liability.mp4",
+  "poster": "img/Liability.jpg",
   "videoLength": "7:03",
   "source": "IBI video",
   "objective": "Explain criminal and civil liability and how failing to follow law or policy exposes you and the company.",
@@ -186,8 +196,8 @@ window.IBI_MODULES = [
   "logLabel": "Sexual & other forms of Harassment - Company Policies",
   "minutes": 30,
   "logVideoMark": true,
-  "video": "videos/harassment.mp4",
-  "poster": "img/harassment.jpg",
+  "video": "videos/Sexual and Other Forms of Harassment.mp4",
+  "poster": "img/Sexual and Other Forms of Harassment.jpg",
   "videoLength": "7:38",
   "source": "IBI policy video",
   "objective": "Recognize harassment, know IBI's policy, and know how to report it.",
@@ -211,7 +221,7 @@ window.IBI_MODULES = [
   "minutes": 60,
   "logVideoMark": true,
   "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "videoPending": "IBI's DVD video for this topic (CMV Entry-Level Driver Training) is being compressed for this app and will be added soon.",
   "num": 9
  },
  {
@@ -425,6 +435,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -437,6 +448,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -485,6 +497,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -497,6 +510,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -509,6 +523,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -521,6 +536,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -533,6 +549,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -545,6 +562,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -553,8 +571,8 @@ window.IBI_MODULES = [
   "title": "Verbal Commands",
   "logLabel": "Verbal Commands",
   "minutes": 45,
-  "video": "videos/verbal-commands.mp4",
-  "poster": "img/verbal-commands.jpg",
+  "video": "videos/IBI Verbal Commands.mp4",
+  "poster": "img/IBI Verbal Commands.jpg",
   "videoLength": "2:52",
   "source": "IBI video",
   "objective": "Give clear verbal commands from cover and keep verbal control until police arrive.",
@@ -666,6 +684,7 @@ window.IBI_MODULES = [
   "restricted": false,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -694,8 +713,8 @@ window.IBI_MODULES = [
   "title": "Ethics and Professional Conduct",
   "logLabel": "Ethics and Professional Conduct",
   "minutes": null,
-  "video": "videos/ethics.mp4",
-  "poster": "img/ethics.jpg",
+  "video": "videos/IBI Ethics.mp4",
+  "poster": "img/IBI Ethics.jpg",
   "videoLength": "3:00",
   "source": "IBI video",
   "objective": "Identify and describe the workplace behavior expected of an armored car officer in manners, post duties, dress, and deportment.",
@@ -722,8 +741,8 @@ window.IBI_MODULES = [
   "title": "Basics of Report Writing",
   "logLabel": "Basics of Report Writing",
   "minutes": null,
-  "video": "videos/report-writing-aggressive-people.mp4",
-  "poster": "img/report-writing-aggressive-people.jpg",
+  "video": "videos/Report Writing and Dealing With Aggressive People.mp4",
+  "poster": "img/Report Writing and Dealing With Aggressive People.jpg",
   "videoLength": "11:00 (report writing is the first part)",
   "source": "IBI video",
   "objective": "Write a clear, complete incident report that answers who, what, where, when, how, and why.",
@@ -748,8 +767,8 @@ window.IBI_MODULES = [
   "title": "Dealing with Aggressive People and Situations",
   "logLabel": "Dealing with Aggressive People and Situations",
   "minutes": null,
-  "video": "videos/report-writing-aggressive-people.mp4",
-  "poster": "img/report-writing-aggressive-people.jpg",
+  "video": "videos/Report Writing and Dealing With Aggressive People.mp4",
+  "poster": "img/Report Writing and Dealing With Aggressive People.jpg",
   "videoLength": "11:00 (this topic is the second part)",
   "source": "IBI video",
   "objective": "Recognize the stages of aggression and use calm, respectful communication to de-escalate.",
@@ -787,6 +806,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -799,6 +819,7 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
+  "external": false,
   "video": null
  },
  {
@@ -811,6 +832,21 @@ window.IBI_MODULES = [
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
+  "external": false,
+  "video": null
+ },
+ {
+  "id": "jjk-course",
+  "num": "J",
+  "section": "jjk",
+  "title": "J. J. Keller: Hours of Service Training (Full Course)",
+  "logLabel": "J. J. Keller: Hours of Service Training (Full Course)",
+  "minutes": null,
+  "restricted": false,
+  "status": "ready",
+  "previewRemoved": true,
+  "previewNote": "This licensed outside course is not included in the online preview.",
+  "external": true,
   "video": null
  }
 ];
