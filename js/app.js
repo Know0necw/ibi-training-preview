@@ -145,6 +145,20 @@
     if (r && r.completedAt) items.push({ label: "Module Completion Record", kind: "record" });
     return items;
   }
+  function pendingPlaceholder(note) {
+    return "<div class='placeholder'><b>" + esc(note || "Being added in the final IBI version") + "</b>This topic stays on the Training Log in official order. It will be included in the combined final IBI version after the needed approvals.</div>";
+  }
+  function assetExists(url, ok, fail) {
+    if (!url) { if (fail) fail(); return; }
+    var done = false;
+    function finish(yes) { if (done) return; done = true; if (yes) { if (ok) ok(); } else if (fail) fail(); }
+    fetch(url, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      if (r.ok) { finish(true); return; }
+      return fetch(url, { method: "GET", cache: "no-store", headers: { Range: "bytes=0-0" } }).then(function (r2) { finish(!!r2.ok); });
+    }).catch(function () {
+      fetch(url, { method: "GET", cache: "no-store", headers: { Range: "bytes=0-0" } }).then(function (r2) { finish(!!r2.ok); }).catch(function () { finish(false); });
+    });
+  }
   function downloadsBox(m) {
     var items = downloadsItems(m);
     if (!items.length) return "";
@@ -231,9 +245,10 @@
       if (m.courseUrl && CFG.preview && m.previewOmitCourse) {
         h += "<div class='placeholder'><b>" + esc(m.previewNote || "Being added in the final IBI version") + "</b>This topic stays on the Training Log in official order. Licensed J. J. Keller courses are not in this tester link. They will be added in the combined final IBI version after Chad and Tom confirm the license.</div>";
       } else if (m.courseUrl) {
-        h += "<div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
+        h += "<div id='course-launch'><div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
         if (/Keller/i.test(m.source || m.title || "")) h += "<p class='small muted'>This is J. J. Keller's licensed course, shown as J. J. Keller published it. Copyright J. J. Keller &amp; Associates, Inc. All rights reserved. It is not an IBI product. Chad and Tom still need to confirm the license. The course opens inside this app.</p>";
         else if (m.courseKind === "flash") h += "<p class='small muted'>This course opens inside this app. A bundled Flash emulator (Ruffle) plays it. No separate install is needed, and you do not have to open files by hand.</p>";
+        h += "</div>";
       } else if (m.externalUrl) {
         h += "<div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
       }
@@ -267,7 +282,30 @@
     app.innerHTML = h;
     bindDownloads(m);
     var v = document.getElementById("vid");
-    if (v && r) v.addEventListener("ended", function () { r.videoWatched = new Date().toISOString(); save(db); });
+    if (v) {
+      if (r) v.addEventListener("ended", function () { r.videoWatched = new Date().toISOString(); save(db); });
+      v.addEventListener("error", function () {
+        var wrap = v.parentNode;
+        if (wrap) wrap.outerHTML = pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version");
+      });
+    }
+    if (CFG.preview && m.courseUrl && !m.previewOmitCourse) {
+      assetExists(m.courseUrl, null, function () {
+        var el = document.getElementById("course-launch");
+        if (el) el.outerHTML = pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version");
+      });
+    }
+    if (CFG.preview) {
+      app.querySelectorAll("#downloads-box a[download]").forEach(function (a) {
+        var href = a.getAttribute("href");
+        assetExists(href, null, function () {
+          var span = document.createElement("span");
+          span.className = "muted small";
+          span.textContent = "Being added in the final IBI version";
+          a.parentNode.replaceChild(span, a);
+        });
+      });
+    }
     var mc = document.getElementById("mark-complete");
     if (mc) mc.onclick = function () {
       var recm = rec(m.id);
@@ -709,7 +747,7 @@
     app.innerHTML = "<div class='card tester-checklist'><h1>Tester Checklist</h1>" +
       "<p class='muted'>Use this one-page list when you try the IBI training app. Records stay on this device. Send corrections with <b>Report a problem</b> (it emails know0necw@gmail.com and already includes the page name and app version).</p>" +
       "<ol class='checklist'>" +
-      "<li><b>Video plays.</b> Open a module that has a video (for example Vehicle Backing or Night Driving). Confirm it starts, audio works, and full-screen works. If a page says <i>Being added in the final IBI version</i>, that is expected: those larger or pending videos, and J. J. Keller courses, will be added after the needed approvals.</li>" +
+      "<li><b>Video plays.</b> Open a module that has a video (for example Liability or Federal Reciprocity Agreement). Confirm it starts, audio works, and full-screen works. If a page says <i>Being added in the final IBI version</i>, that is expected: those larger or pending videos, and J. J. Keller courses, will be added after the needed approvals.</li>" +
       "<li><b>Quiz scores.</b> Take a quiz. Confirm your score appears, a passing score is recorded, and a failing score can be retried. The pass mark is " + CFG.passMark + "%.</li>" +
       "<li><b>Downloads box.</b> On a module page, confirm the Downloads box lists the handouts for that topic. TSA Hazmat handouts should download on this tester. Other files may say they are available in the offline IBI copy.</li>" +
       "<li><b>Print Training Log.</b> Sign in as a trainee, complete at least one row, then open Training Log and click Print Training Log (or Save as PDF). Confirm the official 2-page layout, official Log wording and row order, date/score/PASS on completed rows, blanks on the rest, name and employee ID, signature lines, and a printed-on date in Mountain Time. The File line should tie the row to the Drive file title where one exists.</li>" +
@@ -775,43 +813,52 @@
         "</div>";
     }
     h += "</div>";
-    app.innerHTML = h;
-    scormListener = function (ev) {
-      var d = ev && ev.data;
-      if (!d || d.source !== "ibi-scorm") return;
-      var el = document.getElementById("scorm-status");
-      var scoreEl = document.getElementById("course-score");
-      var bits = [];
-      if (d.lesson_status) bits.push("Course status: " + d.lesson_status);
-      if (d.score !== "" && d.score != null) {
-        bits.push("Score: " + d.score);
-        if (scoreEl && (scoreEl.value === "" || scoreEl.value == null)) scoreEl.value = d.score;
-        var n = parseFloat(d.score);
-        if (!isNaN(n) && me()) {
-          var r = rec(m.id);
-          if (r.bestScore == null || n > r.bestScore) r.bestScore = Math.round(n);
+    function paintCourse() {
+      app.innerHTML = h;
+      scormListener = function (ev) {
+        var d = ev && ev.data;
+        if (!d || d.source !== "ibi-scorm") return;
+        var el = document.getElementById("scorm-status");
+        var scoreEl = document.getElementById("course-score");
+        var bits = [];
+        if (d.lesson_status) bits.push("Course status: " + d.lesson_status);
+        if (d.score !== "" && d.score != null) {
+          bits.push("Score: " + d.score);
+          if (scoreEl && (scoreEl.value === "" || scoreEl.value == null)) scoreEl.value = d.score;
+          var n = parseFloat(d.score);
+          if (!isNaN(n) && me()) {
+            var r = rec(m.id);
+            if (r.bestScore == null || n > r.bestScore) r.bestScore = Math.round(n);
+          }
         }
-      }
-      if (el) el.textContent = bits.join("  ·  ");
-      var passed = d.lesson_status === "passed" || d.lesson_status === "completed";
-      if (passed && me()) {
-        var r2 = rec(m.id);
-        if (!r2.completedAt) { r2.completedAt = new Date().toISOString(); save(db); }
-      }
-    };
-    window.addEventListener("message", scormListener);
-    var btn = document.getElementById("mark-course");
-    if (btn) btn.onclick = function () {
-      var t = me(); if (!t) return;
-      var r = rec(m.id);
-      var raw = document.getElementById("course-score").value;
-      var n = raw === "" ? null : parseFloat(raw);
-      if (n != null && (isNaN(n) || n < 0 || n > 100)) { msg("Enter a score from 0 to 100, or leave it blank.", "bad"); return; }
-      r.completedAt = new Date().toISOString();
-      if (n != null) r.bestScore = Math.round(n);
-      save(db);
-      viewCourse(m.id);
-    };
+        if (el) el.textContent = bits.join("  ·  ");
+        var passed = d.lesson_status === "passed" || d.lesson_status === "completed";
+        if (passed && me()) {
+          var r2 = rec(m.id);
+          if (!r2.completedAt) { r2.completedAt = new Date().toISOString(); save(db); }
+        }
+      };
+      window.addEventListener("message", scormListener);
+      var btn = document.getElementById("mark-course");
+      if (btn) btn.onclick = function () {
+        var t = me(); if (!t) return;
+        var r = rec(m.id);
+        var raw = document.getElementById("course-score").value;
+        var n = raw === "" ? null : parseFloat(raw);
+        if (n != null && (isNaN(n) || n < 0 || n > 100)) { msg("Enter a score from 0 to 100, or leave it blank.", "bad"); return; }
+        r.completedAt = new Date().toISOString();
+        if (n != null) r.bestScore = Math.round(n);
+        save(db);
+        viewCourse(m.id);
+      };
+    }
+    if (CFG.preview) {
+      assetExists(m.courseUrl, paintCourse, function () {
+        app.innerHTML = "<p class='small'><a href='#/module/" + m.id + "'>&larr; Back to " + esc(m.title) + "</a></p><div class='card course-page'><h1>" + esc(m.title) + "</h1>" + pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version") + "</div>";
+      });
+    } else {
+      paintCourse();
+    }
   }
   var scormListener = null;
   function clearScorm() {
