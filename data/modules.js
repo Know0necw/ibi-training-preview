@@ -80,19 +80,21 @@ window.IBI_MODULES = [
   "id": "role-in-society",
   "num": 1,
   "section": "basics",
-  "title": "Nature and Role of Armored Cars in Society",
+  "title": "Armored Cars Role in Society",
   "logLabel": "Nature and role of Armored Cars in Society",
+  "driveTitle": "Armored Cars Role in Society",
   "minutes": 20,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "state-laws",
   "section": "basics",
-  "title": "State Laws and Rules Applicable to Armored Cars",
+  "title": "Federal Reciprocity Agreement",
   "logLabel": "State Laws and Rules applicable to Armored Cars",
   "minutes": 60,
   "video": "videos/Federal Reciprocity Agreement.mp4",
@@ -111,6 +113,7 @@ window.IBI_MODULES = [
    "The coverage applies only while the crew member is on duty for the company.",
    "Utah's own armored car rule will be covered here when IBI's Utah Armored Car Rule video is loaded."
   ],
+  "driveTitle": "Federal Reciprocity Agreement",
   "num": 2,
   "status": "ready"
  },
@@ -118,40 +121,46 @@ window.IBI_MODULES = [
   "id": "ut-use-of-force",
   "num": 3,
   "section": "basics",
-  "title": "Use of Force: Utah Statutes",
+  "title": "UT Use of Force Statutes",
   "logLabel": "Use of Force - UT Statutes",
+  "driveTitle": "UT Use of Force Statutes",
   "minutes": 30,
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "lethal-force-law",
   "num": 4,
   "section": "basics",
-  "title": "Use of Force: Lethal Force Principles in Law",
+  "title": "IBI Lethal Force the Law and You",
   "logLabel": "Use of Force - Lethal Force principles in law",
+  "driveTitle": "IBI Lethal Force the Law and You",
   "minutes": 60,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "lethal-force-policy",
   "num": 5,
   "section": "basics",
-  "title": "Use of Force: Company Lethal Force Policy",
+  "title": "IBI Use of Force Policy",
   "logLabel": "Use of Force - Company Lethal Force Policy",
+  "driveTitle": "IBI Use of Force Policy",
   "minutes": 30,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "liability",
@@ -174,25 +183,29 @@ window.IBI_MODULES = [
    "State minimum training standards are only minimums. Courts have found that meeting them is not always enough, which is why ongoing training and annual policy review matter.",
    "You can be held both criminally and civilly responsible for the same act."
   ],
+  "driveTitle": "Liability",
   "num": 6,
   "status": "ready"
  },
  {
   "id": "sexual-harassment",
   "section": "basics",
-  "title": "Sexual Harassment",
+  "title": "Sexual Harassment 01-s",
   "logLabel": "Sexual Harassment",
   "minutes": 30,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
-  "comingNote": "IBI's form lists this topic separately from company policies (the next module). The company-policy video and quiz are in the next module. This row will be filled when IBI's material for it is loaded.",
+  "status": "ready",
+  "driveTitle": "Sexual Harassment 01-s",
+  "video": "videos/Sexual Harassment 01-s.mp4",
+  "videoLength": "11:46",
+  "source": "IBI video: Sexual Harassment 01-s",
+  "testerPackVideo": true,
   "num": 7
  },
  {
   "id": "harassment",
   "section": "basics",
-  "title": "Sexual and Other Forms of Harassment: Company Policies",
+  "title": "Sexual and Other Forms of Harassment",
   "logLabel": "Sexual & other forms of Harassment - Company Policies",
   "minutes": 30,
   "logVideoMark": true,
@@ -210,18 +223,22 @@ window.IBI_MODULES = [
    "Complaints are investigated promptly and kept confidential to the extent practical. Confirmed harassment leads to discipline up to and including termination.",
    "Retaliation against anyone who reports harassment is prohibited and is a serious violation of the policy."
   ],
+  "driveTitle": "Sexual and Other Forms of Harassment",
   "num": 8,
   "status": "ready"
  },
  {
   "id": "dot-eldt",
   "section": "basics",
-  "title": "DOT Entry-Level Driver Training",
+  "title": "CMV Entry Level Driver Training",
   "logLabel": "DOT - Entry Level Driver Training",
   "minutes": 60,
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "IBI's DVD video for this topic (CMV Entry-Level Driver Training) is being compressed for this app and will be added soon.",
+  "driveTitle": "CMV Entry Level Driver Training",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 9
  },
  {
@@ -233,6 +250,8 @@ window.IBI_MODULES = [
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 10
  },
  {
@@ -242,8 +261,7 @@ window.IBI_MODULES = [
   "logLabel": "DOT - Hours of Service regulations",
   "minutes": 60,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
   "links": [
    {
     "label": "Navigating the NexTraq ELD, Powered by Pedigree Technologies, Platform (YouTube)",
@@ -256,7 +274,14 @@ window.IBI_MODULES = [
     "note": "from IBI's training files"
    }
   ],
-  "num": 11
+  "courseUrl": null,
+  "courseKind": "html",
+  "previewOmitCourse": true,
+  "driveTitle": "J. J. Keller Hours of Service Training",
+  "source": "J. J. Keller & Associates, Inc. (licensed). No IBI-named Hours of Service video was found on Drive. The six J. J. Keller module videos (basics and the others) are in the first flash-drive course folder, but each is 188 to 340 MB, so they still need compressing before they can play in the app. Chad and Tom still need to confirm the license.",
+  "previewNote": "Being added in the final IBI version, after Chad and Tom confirm the J. J. Keller license.",
+  "num": 11,
+  "externalUrl": null
  },
  {
   "id": "accidents-breakdowns",
@@ -267,6 +292,9 @@ window.IBI_MODULES = [
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "driveTitle": "Accidents and Breakdowns",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 12
  },
  {
@@ -276,8 +304,12 @@ window.IBI_MODULES = [
   "logLabel": "Coupling & Uncoupling",
   "minutes": 20,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "Coupling and Uncoupling",
+  "video": "videos/Coupling and Uncoupling.mp4",
+  "videoLength": "9:59",
+  "source": "IBI video: Coupling and Uncoupling",
+  "testerPackVideo": true,
   "num": 13
  },
  {
@@ -287,8 +319,12 @@ window.IBI_MODULES = [
   "logLabel": "Truck Fires",
   "minutes": 20,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "Truck Fires",
+  "video": "videos/Truck Fires.mp4",
+  "videoLength": "8:50",
+  "source": "IBI video: Truck Fires",
+  "testerPackVideo": true,
   "num": 14
  },
  {
@@ -298,8 +334,12 @@ window.IBI_MODULES = [
   "logLabel": "Night Driving",
   "minutes": 20,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "Night Driving",
+  "video": "videos/Night Driving.mp4",
+  "videoLength": "9:34",
+  "source": "IBI video: Night Driving",
+  "testerPackVideo": true,
   "num": 15
  },
  {
@@ -311,28 +351,39 @@ window.IBI_MODULES = [
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "driveTitle": "Seeing Hazards",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 16
  },
  {
   "id": "backing",
   "section": "basics",
-  "title": "Vehicle Backing",
+  "title": "Backing",
   "logLabel": "Vehicle Backing",
   "minutes": 20,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "Backing",
+  "video": "videos/Backing.mp4",
+  "videoLength": "10:07",
+  "source": "IBI video: Backing",
+  "testerPackVideo": true,
   "num": 17
  },
  {
   "id": "extreme-conditions",
   "section": "basics",
-  "title": "Extreme Driving Conditions",
+  "title": "Extreme Weather",
   "logLabel": "Extreme Driving Conditions",
   "minutes": 20,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "Extreme Weather",
+  "video": "videos/Extreme Weather.mp4",
+  "videoLength": "9:59",
+  "source": "IBI video: Extreme Weather",
+  "testerPackVideo": true,
   "num": 18
  },
  {
@@ -436,7 +487,8 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "gun-ports",
@@ -449,7 +501,8 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "le-dot-stops",
@@ -498,7 +551,8 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "building-opening",
@@ -511,7 +565,8 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "alarms",
@@ -519,12 +574,19 @@ window.IBI_MODULES = [
   "section": "ops-p2",
   "title": "Alarm Operations and Procedures",
   "logLabel": "Alarm Operations and procedures",
+  "driveTitle": "Alarm training",
   "minutes": 45,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": [
+   {
+    "label": "Alarm Training",
+    "offlineOnly": true
+   }
+  ]
  },
  {
   "id": "vault-procedures",
@@ -537,7 +599,8 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "expenditures",
@@ -545,12 +608,23 @@ window.IBI_MODULES = [
   "section": "ops-p2",
   "title": "Statement of Expenditures",
   "logLabel": "Statement of Expenditures",
+  "driveTitle": "Statement of Expenditures (Sample)",
   "minutes": 15,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": [
+   {
+    "label": "Statement of Expenditures (Sample)",
+    "offlineOnly": true
+   },
+   {
+    "label": "Dispatch and Trip Report (Sample)",
+    "offlineOnly": true
+   }
+  ]
  },
  {
   "id": "attack-response",
@@ -563,12 +637,13 @@ window.IBI_MODULES = [
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "verbal-commands",
   "section": "ops-p2",
-  "title": "Verbal Commands",
+  "title": "IBI Verbal Commands",
   "logLabel": "Verbal Commands",
   "minutes": 45,
   "video": "videos/IBI Verbal Commands.mp4",
@@ -586,13 +661,14 @@ window.IBI_MODULES = [
    "If the person gets up to leave and is not threatening anyone, let them go.",
    "The person who first takes verbal control keeps it and gives all commands throughout the incident."
   ],
+  "driveTitle": "IBI Verbal Commands",
   "num": 41,
   "status": "ready"
  },
  {
   "id": "forklift",
   "section": "electives",
-  "title": "Fork Lift Operations",
+  "title": "Forklift Workshop",
   "logLabel": "Fork Lift Operations",
   "minutes": 60,
   "logVideoMark": true,
@@ -605,63 +681,104 @@ window.IBI_MODULES = [
     "note": "optional; not an IBI production"
    }
   ],
+  "driveTitle": "Forklift Workshop",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 42
  },
  {
   "id": "hazmat",
   "section": "electives",
-  "title": "Hazardous Materials",
+  "title": "Hazmat Transportation 40545",
   "logLabel": "Hazardous Materials",
   "minutes": 120,
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "driveTitle": "Hazmat Transportation 40545",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 43
  },
  {
   "id": "tsa-hazmat-cbt",
   "section": "electives",
-  "title": "TSA Hazmat Motor Carrier Security Action Item Training",
+  "title": "TSA Hazmat Security Training",
   "logLabel": "TSA - Haz Mat Motor Carrier Security Action Item Training - Computer Based Training",
   "minutes": 60,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "downloads": [
+   {
+    "label": "TSA Hazmat Instructor Guide",
+    "file": "docs/TSA Hazmat Instructor Guide.pdf"
+   },
+   {
+    "label": "TSA Hazmat Student Manual",
+    "file": "docs/TSA Hazmat Student Manual.pdf"
+   },
+   {
+    "label": "TSA Hazmat Paper Quiz",
+    "file": "docs/TSA Hazmat Paper Quiz.pdf"
+   },
+   {
+    "label": "TSA Hazmat Certificate Template",
+    "file": "docs/TSA Hazmat Certificate Template.pdf"
+   }
+  ],
+  "driveTitle": "TSA Hazmat Security Training",
+  "courseUrl": "external/tsa-hazmat/play.html",
+  "courseKind": "flash",
+  "testerPackCourse": true,
+  "source": "TSA Hazmat Security Training (Flash course, plays in the app with Ruffle)",
   "num": 44
  },
  {
   "id": "tsa-iac",
   "section": "electives",
-  "title": "TSA Required Training for IAC Employees",
+  "title": "10. TSA required Training for IAC Employees",
   "logLabel": "TSA - Required Training for IAC employees",
   "minutes": 30,
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "IBI's video for this topic is in the Google Drive folder but is too large to load in this draft. It will be added after it is compressed.",
   "source": "IBI video: IAC Training (263 MB on Drive)",
+  "driveTitle": "10. TSA required Training for IAC Employees",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 45
  },
  {
   "id": "drug-alcohol",
   "section": "electives",
-  "title": "DOT Drug and Alcohol Abuse Training",
+  "title": "DOT and TSA Alcohol and Drug Testing 38335",
   "logLabel": "DOT - Drug & Alcohol abuse training",
   "minutes": 60,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "status": "ready",
+  "driveTitle": "DOT and TSA Alcohol and Drug Testing 38335",
+  "video": "videos/DOT and TSA Alcohol and Drug Testing 38335.mp4",
+  "videoLength": "23:56",
+  "source": "IBI video: DOT and TSA Alcohol and Drug Testing 38335",
+  "testerPackVideo": true,
   "num": 46
  },
  {
   "id": "csa",
   "section": "electives",
-  "title": "DOT Comprehensive Safety Analysis",
+  "title": "J. J. Keller: CSA: Know the BASICs",
   "logLabel": "DOT - Comprehensive Safety Analysis",
   "minutes": 60,
   "logVideoMark": true,
-  "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
-  "num": 47
+  "status": "ready",
+  "driveTitle": "CSA: Know the BASICs",
+  "courseUrl": null,
+  "courseKind": "html",
+  "previewOmitCourse": true,
+  "source": "J. J. Keller & Associates, Inc. (licensed). Chad and Tom still need to confirm the license for this second flash-drive course.",
+  "previewNote": "Being added in the final IBI version, after Chad and Tom confirm the J. J. Keller license.",
+  "num": 47,
+  "externalUrl": null
  },
  {
   "id": "safe-lifting",
@@ -672,20 +789,24 @@ window.IBI_MODULES = [
   "logVideoMark": true,
   "status": "coming",
   "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
+  "previewNote": "Being added in the final IBI version",
+  "comingNote": "Being added in the final IBI version",
   "num": 48
  },
  {
   "id": "emergency-action-plan",
   "num": 49,
   "section": "electives",
-  "title": "Emergency Action Plan",
+  "title": "SLC Emergency Response Plan",
   "logLabel": "Emergency Action Plan",
+  "driveTitle": "SLC Emergency Response Plan",
   "minutes": 20,
   "restricted": false,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "pasco-classroom",
@@ -694,7 +815,7 @@ window.IBI_MODULES = [
   "logLabel": "Class Room",
   "minutes": 960,
   "status": "coming",
-  "comingNote": "Completed in person with Pasco or another approved instructor. Record it on the printed log.",
+  "comingNote": "Completed in person with Pasco or another approved instructor, and recorded on the printed log. Two videos on Drive may belong with firearms training, pending Chad's confirmation: Handgun Retention.mp4 (222.6 MB) and Revolver.mp4 (156.4 MB). Both are over 100 MB and still need compressing. They are not official Training Log rows until Chad confirms which row, if either, each one covers.",
   "num": 50
  },
  {
@@ -704,13 +825,13 @@ window.IBI_MODULES = [
   "logLabel": "Range",
   "minutes": 480,
   "status": "coming",
-  "comingNote": "Completed in person on the range. Record it on the printed log.",
+  "comingNote": "Completed in person on the range, and recorded on the printed log. Two videos on Drive may belong with firearms training, pending Chad's confirmation: Handgun Retention.mp4 (222.6 MB) and Revolver.mp4 (156.4 MB). Both are over 100 MB and still need compressing. They are not official Training Log rows until Chad confirms which row, if either, each one covers.",
   "num": 51
  },
  {
   "id": "ethics",
   "section": "additional",
-  "title": "Ethics and Professional Conduct",
+  "title": "IBI Ethics",
   "logLabel": "Ethics and Professional Conduct",
   "minutes": null,
   "video": "videos/IBI Ethics.mp4",
@@ -732,6 +853,7 @@ window.IBI_MODULES = [
    "9. To conduct myself professionally at all times and perform my duties in a manner that reflects credit upon myself, my employer, and private security.",
    "10. To strive continually to improve my performance by seeking training and educational opportunities that will better prepare me for my duties."
   ],
+  "driveTitle": "IBI Ethics",
   "num": 52,
   "status": "ready"
  },
@@ -758,6 +880,7 @@ window.IBI_MODULES = [
    "How and why: describe how the event happened and was discovered. Keep facts separate from your opinion.",
    "Make notes continuously during an incident so you do not lose vital information."
   ],
+  "driveTitle": "Basics of Report Writing",
   "num": 53,
   "status": "ready"
  },
@@ -787,27 +910,31 @@ window.IBI_MODULES = [
  {
   "id": "public-relations",
   "section": "additional",
-  "title": "Public Relations",
+  "title": "IBI Public Relations",
   "logLabel": "Public Relations",
   "minutes": null,
   "status": "coming",
   "videoPending": "IBI's video for this topic is in the Google Drive folder but is too large to load in this draft. It will be added after it is compressed.",
   "source": "IBI video (1.05 GB on Drive)",
   "comingNote": "This IBI video is not a row on the Training Log. It will be added here, outside the official totals, once it is loaded.",
+  "driveTitle": "IBI Public Relations",
+  "previewNote": "Being added in the final IBI version",
   "num": 55
  },
  {
   "id": "company-manual",
   "num": 56,
   "section": "additional",
-  "title": "IBI Company Manual: Policies and Procedures",
+  "title": "IBI Company Manual Policies and Procedures",
   "logLabel": "Company Manual: Policies and Procedures",
+  "driveTitle": "IBI Company Manual Policies and Procedures",
   "minutes": null,
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "operational-procedures",
@@ -815,12 +942,14 @@ window.IBI_MODULES = [
   "section": "additional",
   "title": "IBI Company Operational Procedures",
   "logLabel": "Company Operational Procedures",
+  "driveTitle": "IBI Company Operational Procedures",
   "minutes": null,
   "restricted": true,
   "status": "coming",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": []
  },
  {
   "id": "updated-sop",
@@ -828,12 +957,59 @@ window.IBI_MODULES = [
   "section": "additional",
   "title": "Updated Standard Operating Procedures (Utah)",
   "logLabel": "Updated SOP (Utah)",
+  "driveTitle": "Updated SOP",
   "minutes": null,
   "restricted": true,
   "status": "ready",
   "previewRemoved": true,
   "external": false,
-  "video": null
+  "video": null,
+  "downloads": [
+   {
+    "label": "Updated SOP",
+    "offlineOnly": true
+   }
+  ]
+ },
+ {
+  "id": "handgun-retention",
+  "section": "additional",
+  "title": "Handgun Retention",
+  "logLabel": "Handgun Retention",
+  "minutes": null,
+  "driveTitle": "Handgun Retention",
+  "status": "coming",
+  "comingNote": "This video is on IBI's Google Drive (Handgun Retention.mp4, 222.6 MB). It could not be copied into the app in this build because the download tool refuses files over 100 MB, so it still needs to be compressed below 100 MB (for example on the PC that already has the file) and then added here. It may belong with Firearms Class Room or Range, pending Chad's confirmation. It is not a row on the official 49.6-hour Training Log.",
+  "previewNote": "Being added in the final IBI version, after Chad confirms whether it belongs with Firearms Class Room or Range.",
+  "num": 59
+ },
+ {
+  "id": "revolver",
+  "section": "additional",
+  "title": "Revolver",
+  "logLabel": "Revolver",
+  "minutes": null,
+  "driveTitle": "Revolver",
+  "status": "coming",
+  "comingNote": "This video is on IBI's Google Drive (Revolver.mp4, 156.4 MB). It could not be copied into the app in this build because the download tool refuses files over 100 MB, so it still needs to be compressed below 100 MB (for example on the PC that already has the file) and then added here. It may belong with Firearms Class Room or Range, pending Chad's confirmation. It is not a row on the official 49.6-hour Training Log.",
+  "previewNote": "Being added in the final IBI version, after Chad confirms whether it belongs with Firearms Class Room or Range.",
+  "num": 60
+ },
+ {
+  "id": "office-training",
+  "section": "additional",
+  "title": "Office Training",
+  "logLabel": "Office Training",
+  "minutes": null,
+  "driveTitle": "Office Training",
+  "status": "ready",
+  "video": null,
+  "previewOmitVideo": true,
+  "previewNote": "Being added in the final IBI version",
+  "source": "IBI video: Office Training",
+  "comingNote": "This IBI video is not a row on the official 49.6-hour Training Log. It is listed here as additional training.",
+  "num": 61,
+  "poster": null
  },
  {
   "id": "jjk-course",
@@ -845,8 +1021,30 @@ window.IBI_MODULES = [
   "restricted": false,
   "status": "ready",
   "previewRemoved": true,
-  "previewNote": "This licensed outside course is not included in the online preview.",
+  "previewNote": "Being added in the final IBI version, after Chad and Tom confirm the J. J. Keller license.",
   "external": true,
-  "video": null
+  "video": null,
+  "downloads": [
+   {
+    "label": "J. J. Keller Hours of Service Trainer Guide",
+    "offlineOnly": true
+   },
+   {
+    "label": "J. J. Keller Hours of Service Poster",
+    "offlineOnly": true
+   },
+   {
+    "label": "J. J. Keller Hours of Service Completion Certificate",
+    "offlineOnly": true
+   },
+   {
+    "label": "J. J. Keller Hours of Service Training Log",
+    "offlineOnly": true
+   },
+   {
+    "label": "J. J. Keller Terms of Use",
+    "offlineOnly": true
+   }
+  ]
  }
 ];

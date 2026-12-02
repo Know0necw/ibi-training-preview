@@ -137,14 +137,15 @@ table{border-collapse:collapse;width:100%}
   .log-sheet{padding:14px 10px;overflow-x:auto}
 }
 @media print{
-  .log-head .log-logo{height:36px;margin-bottom:2px}
+  .file-line{font-size:6pt;line-height:1.1;margin-top:0}
+  .log-head .log-logo{height:32px;margin-bottom:1px}
   @page{size:letter;margin:0.45in}
   body{background:#fff}
   .topbar,.footer,.log-toolbar,.no-print,.preview-banner,#modal-root{display:none !important}
   main{padding:0;max-width:none}
   .log-sheet{box-shadow:none;border:none;padding:0;margin:0;max-width:none;page-break-after:always}
   .log-sheet:last-of-type{page-break-after:auto}
-  .log-table{font-size:7.5pt;line-height:1.15}
+  .log-table{font-size:7pt;line-height:1.12}
   .log-table th,.log-table td{padding:1px 4px}
   .log-table .sig img{height:13px}
   .log-head .ttl{font-size:13pt;margin-top:2px}
@@ -190,7 +191,8 @@ table{border-collapse:collapse;width:100%}
 .status-pill.progress{background:var(--warn-bg);color:var(--warn)}
 .print-only-sheets{position:absolute;left:-9999px;top:0;width:850px}
 @media print{
-  .log-head .log-logo{height:36px;margin-bottom:2px}
+  .file-line{font-size:6pt;line-height:1.1;margin-top:0}
+  .log-head .log-logo{height:32px;margin-bottom:1px}
 
   .progress-view,.print-hide,.no-print{display:none !important}
   .print-only-sheets{position:static;width:auto}
@@ -270,3 +272,26 @@ body.audit-printing #audit-print-root{display:block}
   .log-toolbar{display:flex;flex-wrap:wrap;gap:8px}
 }
 .audit-sub{font-size:.95rem;margin:14px 0 6px;color:var(--navy)}
+
+.downloads-box{padding:16px 20px}
+.downloads-box h3{margin:0 0 8px}
+.dl-list{list-style:none;margin:0;padding:0}
+.dl-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.dl-list li:first-child{border-top:0;padding-top:2px}
+.dl-name{flex:1;min-width:160px}
+
+.file-line{display:block;font-size:.68rem;font-weight:400;color:#333;line-height:1.25;margin-top:1px}
+@media print{
+  .file-line{font-size:6.5pt;color:#222}
+}
+
+/* In-app course player (TSA Flash via Ruffle, J. J. Keller HTML courses) */
+.course-frame-wrap{background:#111;border-radius:10px;overflow:hidden}
+.course-frame{width:100%;height:auto;aspect-ratio:996/590;border:0;background:#111;display:block}
+.course-complete{margin-top:16px}
+
+/* Report a problem (every page) and Tester Checklist */
+.report-link{color:#f3d48b !important;font-weight:700}
+.report-link:hover{background:var(--navy-2);color:#fff !important}
+.tester-checklist ol.checklist{line-height:1.5;padding-left:1.3em}
+.tester-checklist ol.checklist li{margin:0.7em 0}
