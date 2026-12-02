@@ -244,14 +244,17 @@ window.IBI_MODULES = [
  {
   "id": "vehicle-inspection",
   "section": "basics",
-  "title": "Vehicle Safety Inspection",
+  "title": "Driver Vehicle Inspections - The Complete Process 15199",
   "logLabel": "Vehicle Safety Inspection",
   "minutes": 60,
   "logVideoMark": true,
   "status": "coming",
-  "videoPending": "This topic's video is on the IBI DVD set that is being converted. Drop the MP4 into the videos folder and add its file name here.",
-  "previewNote": "Being added in the final IBI version",
-  "comingNote": "Being added in the final IBI version",
+  "driveTitle": "inspections",
+  "source": "J. J. Keller & Associates, Inc. Driver Vehicle Inspections: The Complete Process, 262-VD (15199), ISBN 978-1-60287-587-6, (c) 2009. This fills the official Vehicle Safety Inspection Training Log row. Tom still needs to confirm the license. Drive file: inspections.mp4.",
+  "previewOmitVideo": true,
+  "previewNote": "Being added in the final IBI version, after Tom confirms the J. J. Keller license.",
+  "comingNote": "Being added in the final IBI version, after Tom confirms the J. J. Keller license.",
+  "videoPending": "The J. J. Keller video inspections.mp4 (about 382 MB) is on Drive and will be added to the offline IBI copy once it can be copied in and the license is confirmed. It stays out of the public tester.",
   "num": 10
  },
  {

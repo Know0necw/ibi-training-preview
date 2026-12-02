@@ -295,3 +295,25 @@ body.audit-printing #audit-print-root{display:block}
 .report-link:hover{background:var(--navy-2);color:#fff !important}
 .tester-checklist ol.checklist{line-height:1.5;padding-left:1.3em}
 .tester-checklist ol.checklist li{margin:0.7em 0}
+
+/* Materials Index */
+.materials-page h2{margin-top:28px}
+.materials-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 28px}
+.materials-table th,.materials-table td{border-bottom:1px solid #d8dee8;padding:8px 10px;text-align:left;vertical-align:top}
+.materials-table th{background:#0b1f3a;color:#fff;font-weight:700;position:sticky;top:0}
+.materials-table tr:nth-child(even){background:#f4f6fa}
+.materials-table a{color:#0b1f3a;font-weight:600;text-decoration:none}
+.materials-table a:hover{text-decoration:underline}
+.materials-table .mat-note{font-size:.85rem;font-weight:500;color:#5b6573;margin-top:2px}
+.print-only{display:none}
+@media print{
+  .print-only{display:block}
+  .materials-page{box-shadow:none;border:0;padding:0}
+  .materials-table th{background:#0b1f3a !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .materials-table{font-size:11px}
+  .materials-table th,.materials-table td{padding:5px 6px}
+  a{color:#000 !important;text-decoration:none !important}
+}
+@media (max-width:700px){
+  .materials-table{display:block;overflow-x:auto}
+}

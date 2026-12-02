@@ -1,0 +1,63 @@
+﻿<sco title="Crisis Management" tracking="False" narration="false" glossary="true">
+<topics>
+
+<topic title="Crisis Management">
+
+	<page file="swfs/0.swf" title="Introduction" loadPercentage="50" fpsec="18">
+	</page>
+	
+	<page file="swfs/1.swf" title="Objectives of this Guide" loadPercentage="50" fpsec="18">
+	</page>
+
+    <page file="swfs/2.swf" title="Public Crisis Communication" loadPercentage="50" fpsec="18">
+	</page>
+    
+	<page file="swfs/3.swf" title="Emergency Numbers" loadPercentage="50" fpsec="18">
+    </page>
+    
+	<page file="swfs/4.swf" title="Crisis Management Team" loadPercentage="50" fpsec="18">
+    </page>
+	
+	<page file="swfs/5.swf" title="Emergency Supplies" loadPercentage="50" fpsec="18">
+    </page>
+    
+	<page file="swfs/6.swf" title="Saferooms and Emergency Routes" loadPercentage="30" fpsec="18">
+    </page>
+    
+	<page file="swfs/7.swf" title="Utilities" loadPercentage="100" fpsec="18">
+    </page>
+    
+	<page file="swfs/8.swf" title="Unauthorized Visitation / Intruder" loadPercentage="100" fpsec="18">
+	</page>
+	
+	<page file="swfs/9.swf" title="Tornado / Severe Weather" loadPercentage="100" fpsec="18">
+	</page>
+ 	
+	<page file="swfs/10.swf" title="Hostile Person" loadPercentage="100" fpsec="18">
+	</page>
+	
+	<page file="swfs/11.swf" title="Lockdown" loadPercentage="30" fpsec="18">
+	</page>
+	
+	<page file="swfs/12.swf" title="Fire" loadPercentage="33" fpsec="18">
+	</page>
+
+	<page file="swfs/13.swf" title="Cardiopulmonary Resuscitation (CPR)" loadPercentage="50" fpsec="18">
+	</page>
+
+	<page file="swfs/14.swf" title="Bomb Threat / Death Threat" loadPercentage="50" fpsec="18">
+	</page>
+	  
+	<page file="swfs/15.swf" title="FBI Bomb Threat Data Sheet" loadPercentage="50" fpsec="18">
+	</page>
+	
+	<page file="swfs/16.swf" title="Physical Attack" loadPercentage="50" fpsec="18">
+    </page>
+	
+	<page file="swfs/17.swf" title="Serious Medical Emergencies" loadPercentage="50" fpsec="18">
+    </page>
+	
+	</topic>
+	  
+</topics>
+</sco>

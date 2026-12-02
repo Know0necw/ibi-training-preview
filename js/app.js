@@ -78,12 +78,12 @@
       "<section class='hero'><img class='hero-logo' src='img/brand/logo-shield-white.svg' alt='IBI'>" +
       "<div class='hero-copy'><h1>Welcome to IBI Security Transport training</h1>" +
       "<p>This program follows the IBI Training Log. Work through each module: read the objective and summary, watch the video when there is one, and pass the quiz. Your results fill in the Training Log automatically, ready to print, sign, and send to the Safety Manager and your Branch Manager.</p>" +
-      "<div class='btn-row'>" + (t ? "<a class='btn gold' href='#/modules'>Continue training</a><a class='btn ghost' href='#/log'>View my Training Log</a>" : "<a class='btn gold' href='#/start'>Start training</a>") + "</div></div></section>" +
+      "<div class='btn-row'>" + (t ? "<a class='btn gold' href='#/modules'>Continue training</a><a class='btn ghost' href='#/log'>View my Training Log</a><a class='btn ghost' href='#/materials'>Materials Index</a>" : "<a class='btn gold' href='#/start'>Start training</a><a class='btn ghost' href='#/materials'>Materials Index</a>") + "</div></div></section>" +
       (CFG.preview ? "<div class='notice warn'><b>Preview copy.</b> Restricted company content, policies, and their videos are not included here. They are available only in the offline IBI copy.</div>" : "") +
       (t ? "<div class='grid cols-3'><div class='stat'><div class='num'>" + nd + " / " + nq + "</div><div class='lbl'>Quizzes passed</div><div class='progress' style='margin-top:8px'><span style='width:" + pct + "%'></span></div></div>" +
         "<div class='stat'><div class='num'>" + CFG.passMark + "%</div><div class='lbl'>Pass mark for each quiz (retakes allowed)</div></div>" +
         "<div class='stat'><div class='num'>49.6 h</div><div class='lbl'>Total program hours on the Training Log</div></div></div>" : "") +
-      "<div class='grid cols-2'><div class='card'><h2>How it works</h2><ol><li>Enter your name and employee ID.</li><li>Open each module in order.</li><li>Pass each quiz with " + CFG.passMark + "% or better. You can retake a quiz.</li><li>Open the Training Log, print it to sign by hand, or sign on screen and save a PDF.</li><li>Email the PDF to " + esc(CFG.emailToNames) + ".</li></ol></div>" +
+      "<div class='grid cols-2'><div class='card'><h2>How it works</h2><ol><li>Enter your name and employee ID.</li><li>Open each module in order.</li><li>Pass each quiz with " + CFG.passMark + "% or better. You can retake a quiz.</li><li>Open the Training Log, print it to sign by hand, or sign on screen and save a PDF.</li><li>Email the PDF to " + esc(CFG.emailToNames) + ".</li></ol><p class='small'>See the <a href='#/materials'>Materials Index</a> for a complete list of the videos, courses, and documents used in this program.</p></div>" +
       "<div class='card'><h2>About IBI</h2><p><img src='img/brand/logo-shield-black.svg' alt='IBI' style='height:48px;width:auto;display:block;margin-bottom:10px'><b>IBI Security Transport, Inc.</b> is a division of IBI Armored Services, Inc. The Utah branch is in West Valley City.</p><p class='small muted'>Optional: IBI's YouTube channel has driver interviews and recruiting videos. It needs an internet connection and opens in your browser: <a href='" + esc(CFG.youtubeChannel) + "' target='_blank' rel='noopener'>youtube.com/@ibisecuritytransport</a>.</p></div></div>";
   }
 
@@ -144,20 +144,6 @@
     var r = me() ? rec(m.id) : null;
     if (r && r.completedAt) items.push({ label: "Module Completion Record", kind: "record" });
     return items;
-  }
-  function pendingPlaceholder(note) {
-    return "<div class='placeholder'><b>" + esc(note || "Being added in the final IBI version") + "</b>This topic stays on the Training Log in official order. It will be included in the combined final IBI version after the needed approvals.</div>";
-  }
-  function assetExists(url, ok, fail) {
-    if (!url) { if (fail) fail(); return; }
-    var done = false;
-    function finish(yes) { if (done) return; done = true; if (yes) { if (ok) ok(); } else if (fail) fail(); }
-    fetch(url, { method: "HEAD", cache: "no-store" }).then(function (r) {
-      if (r.ok) { finish(true); return; }
-      return fetch(url, { method: "GET", cache: "no-store", headers: { Range: "bytes=0-0" } }).then(function (r2) { finish(!!r2.ok); });
-    }).catch(function () {
-      fetch(url, { method: "GET", cache: "no-store", headers: { Range: "bytes=0-0" } }).then(function (r2) { finish(!!r2.ok); }).catch(function () { finish(false); });
-    });
   }
   function downloadsBox(m) {
     var items = downloadsItems(m);
@@ -245,10 +231,9 @@
       if (m.courseUrl && CFG.preview && m.previewOmitCourse) {
         h += "<div class='placeholder'><b>" + esc(m.previewNote || "Being added in the final IBI version") + "</b>This topic stays on the Training Log in official order. Licensed J. J. Keller courses are not in this tester link. They will be added in the combined final IBI version after Chad and Tom confirm the license.</div>";
       } else if (m.courseUrl) {
-        h += "<div id='course-launch'><div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
+        h += "<div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
         if (/Keller/i.test(m.source || m.title || "")) h += "<p class='small muted'>This is J. J. Keller's licensed course, shown as J. J. Keller published it. Copyright J. J. Keller &amp; Associates, Inc. All rights reserved. It is not an IBI product. Chad and Tom still need to confirm the license. The course opens inside this app.</p>";
         else if (m.courseKind === "flash") h += "<p class='small muted'>This course opens inside this app. A bundled Flash emulator (Ruffle) plays it. No separate install is needed, and you do not have to open files by hand.</p>";
-        h += "</div>";
       } else if (m.externalUrl) {
         h += "<div class='btn-row'><a class='btn gold' href='#/course/" + encodeURIComponent(m.id) + "'>Start Course</a></div>";
       }
@@ -282,30 +267,7 @@
     app.innerHTML = h;
     bindDownloads(m);
     var v = document.getElementById("vid");
-    if (v) {
-      if (r) v.addEventListener("ended", function () { r.videoWatched = new Date().toISOString(); save(db); });
-      v.addEventListener("error", function () {
-        var wrap = v.parentNode;
-        if (wrap) wrap.outerHTML = pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version");
-      });
-    }
-    if (CFG.preview && m.courseUrl && !m.previewOmitCourse) {
-      assetExists(m.courseUrl, null, function () {
-        var el = document.getElementById("course-launch");
-        if (el) el.outerHTML = pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version");
-      });
-    }
-    if (CFG.preview) {
-      app.querySelectorAll("#downloads-box a[download]").forEach(function (a) {
-        var href = a.getAttribute("href");
-        assetExists(href, null, function () {
-          var span = document.createElement("span");
-          span.className = "muted small";
-          span.textContent = "Being added in the final IBI version";
-          a.parentNode.replaceChild(span, a);
-        });
-      });
-    }
+    if (v && r) v.addEventListener("ended", function () { r.videoWatched = new Date().toISOString(); save(db); });
     var mc = document.getElementById("mark-complete");
     if (mc) mc.onclick = function () {
       var recm = rec(m.id);
@@ -716,6 +678,183 @@
   }
 
 
+
+  function isJjkMaterial(m) {
+    if (!m) return false;
+    if (m.section === "jjk") return true;
+    if (m.id === "vehicle-inspection" || m.id === "hours-of-service" || m.id === "csa") return true;
+    var blob = ((m.title || "") + " " + (m.driveTitle || "") + " " + (m.source || "")).toLowerCase();
+    return blob.indexOf("j. j. keller") >= 0 || blob.indexOf("jjkeller") >= 0;
+  }
+  function fileNameOf(path) {
+    if (!path) return "";
+    var s = String(path).replace(/\\/g, "/");
+    var i = s.lastIndexOf("/");
+    return i >= 0 ? s.slice(i + 1) : s;
+  }
+  function downloadType(d) {
+    var s = ((d && d.label) || "").toLowerCase();
+    if (s.indexOf("certificate") >= 0) return "Certificate";
+    if (s.indexOf("poster") >= 0 || s.indexOf("handout") >= 0) return "Handout";
+    if (s.indexOf("quiz") >= 0) return "Quiz";
+    return "Document";
+  }
+  function itemTitle(m, fallback) {
+    if (m.id === "vehicle-inspection") return "Driver Vehicle Inspections - The Complete Process 15199";
+    if (m.driveTitle) return m.driveTitle;
+    return fallback || m.title || "";
+  }
+  function officialLogRow(m) {
+    if (m.external || m.section === "additional" || m.section === "jjk") return "Not on the official Training Log";
+    return m.logLabel || m.title || "";
+  }
+  function materialAvail(m, spec) {
+    if (spec.sourceNeeded) return "Being added after approval";
+    if (isJjkMaterial(m)) return "Being added after approval";
+    if (spec.pending) return "Being added after approval";
+    if (m.restricted || m.previewHide || m.previewRemoved) return "Offline copy";
+    if (spec.kind === "video") {
+      if (m.testerPackVideo) return "Tester link";
+      if (m.video && !m.previewOmitVideo) return "Tester link";
+      return "Offline copy";
+    }
+    if (spec.kind === "course") {
+      if (m.testerPackCourse) return "Tester link";
+      if (m.previewOmitCourse) return "Being added after approval";
+      return "Offline copy";
+    }
+    if (spec.packDoc || (m.testerPackCourse && spec.hasFile) || (m.id === "tsa-hazmat-cbt" && spec.hasFile)) return "Tester link";
+    if (spec.offlineOnly) return "Offline copy";
+    if (spec.kind === "quiz" && !m.restricted && !isJjkMaterial(m)) return "Tester link";
+    if (spec.hasFile) return "Offline copy";
+    return "Being added after approval";
+  }
+  function pushItem(rows, m, spec) {
+    rows.push({
+      group: (m.external || m.section === "additional" || m.section === "jjk") ? "additional" : "official",
+      log: officialLogRow(m),
+      title: spec.title,
+      type: spec.type,
+      file: spec.file,
+      avail: materialAvail(m, spec),
+      pendingLicense: isJjkMaterial(m),
+      sourceNeeded: !!spec.sourceNeeded,
+      href: m.external || m.section === "jjk" ? "#/module/" + m.id : "#/module/" + m.id
+    });
+  }
+  function materialsList() {
+    var rows = [];
+    MODULES.forEach(function (m) {
+      var hasAny = false;
+      var courseOnly = (m.courseUrl || m.previewOmitCourse || m.section === "jjk") && !m.video && m.id !== "vehicle-inspection" && m.id !== "safe-lifting";
+      if (!courseOnly && (m.video || m.videoPending || m.previewRemoved || m.previewOmitVideo || m.logVideoMark || m.id === "vehicle-inspection" || m.id === "safe-lifting")) {
+        hasAny = true;
+        var pending = !m.video || !!m.previewOmitVideo || m.status === "coming" || !!m.videoPending;
+        if (m.previewRemoved && m.status === "ready") pending = false;
+        if (m.id === "vehicle-inspection") {
+          pushItem(rows, m, { kind: "video", type: "Video", title: itemTitle(m), file: "inspections.mp4", pending: true });
+        } else if (m.id === "safe-lifting") {
+          pushItem(rows, m, { kind: "video", type: "Video", title: "Safe Lifting / Back Safety", file: "Source needed", sourceNeeded: true, pending: true });
+        } else {
+          pushItem(rows, m, {
+            kind: "video",
+            type: "Video",
+            title: itemTitle(m, m.driveTitle || m.title),
+            file: m.video ? fileNameOf(m.video) : (m.driveTitle ? m.driveTitle + ".mp4" : "No file yet"),
+            pending: pending && !m.video,
+            hasFile: !!m.video
+          });
+        }
+      }
+      if (m.courseUrl || m.previewOmitCourse || m.id === "hours-of-service" || m.id === "csa") {
+        hasAny = true;
+        var courseFile = m.courseUrl ? fileNameOf(m.courseUrl) : (m.id === "csa" ? "Start.html (J. J. Keller CSA 27677)" : "Start.html (J. J. Keller Hours of Service)");
+        var courseTitle = m.id === "csa" ? "J. J. Keller: CSA: Know the BASICs 27677" : (m.id === "hours-of-service" ? "J. J. Keller Hours of Service Training" : itemTitle(m, m.title));
+        pushItem(rows, m, {
+          kind: "course",
+          type: "Course",
+          title: courseTitle,
+          file: courseFile,
+          hasFile: !!m.courseUrl
+        });
+      }
+      (m.downloads || []).forEach(function (d) {
+        hasAny = true;
+        var typ = downloadType(d);
+        var kind = typ === "Certificate" ? "certificate" : typ === "Handout" ? "handout" : typ === "Quiz" ? "quiz" : "document";
+        pushItem(rows, m, {
+          kind: kind,
+          type: typ,
+          title: d.label,
+          file: d.file ? fileNameOf(d.file) : "Available in the offline copy",
+          hasFile: !!d.file,
+          packDoc: !!d.testerPackDoc,
+          offlineOnly: !!d.offlineOnly || !d.file
+        });
+      });
+      if (quizFor(m) && !quizFor(m).sampleOnly) {
+        hasAny = true;
+        pushItem(rows, m, {
+          kind: "quiz",
+          type: "Quiz",
+          title: (m.title || "Module") + " quiz",
+          file: "In the app",
+          hasFile: true
+        });
+      }
+      if (!hasAny) {
+        var firearmsPending = m.section === "firearms" || m.id === "handgun-retention" || m.id === "revolver";
+        pushItem(rows, m, {
+          kind: "lesson",
+          type: "Lesson",
+          title: itemTitle(m, m.title),
+          file: firearmsPending ? "Pending confirmation" : "No separate file yet",
+          pending: firearmsPending || m.status === "coming",
+          hasFile: false
+        });
+      }
+    });
+    return rows;
+  }
+  function viewMaterials() {
+    var rows = materialsList();
+    var official = rows.filter(function (r) { return r.group === "official"; });
+    var additional = rows.filter(function (r) { return r.group === "additional"; });
+    function table(list) {
+      var last = null, h = "<table class='materials-table'><thead><tr>" +
+        "<th>Item title</th><th>Type</th><th>Training Log row</th><th>Source / file name</th><th>Availability</th>" +
+        "</tr></thead><tbody>";
+      list.forEach(function (r) {
+        var logCell = r.log;
+        var rowClass = "";
+        if (r.log === last) { logCell = ""; rowClass = " same-log"; }
+        last = r.log;
+        var note = "";
+        if (r.pendingLicense) note = "<div class='mat-note'>Pending license confirmation.</div>";
+        if (r.sourceNeeded) note += "<div class='mat-note'>A source file is still needed.</div>";
+        h += "<tr class='" + rowClass + "'>" +
+          "<td><a href='" + esc(r.href) + "'>" + esc(r.title) + "</a>" + note + "</td>" +
+          "<td>" + esc(r.type) + "</td>" +
+          "<td>" + esc(logCell) + "</td>" +
+          "<td>" + esc(r.file) + "</td>" +
+          "<td>" + esc(r.avail) + "</td>" +
+          "</tr>";
+      });
+      return h + "</tbody></table>";
+    }
+    app.innerHTML = "<div class='card materials-page'><h1>Materials Index</h1>" +
+      "<p>This list shows every video, course, document, quiz, certificate, and handout used in IBI training. Official Training Log topics come first, in Log order. Additional items that are not on the official Log are at the end. The Training Log row always uses the official paper wording.</p>" +
+      "<div class='btn-row no-print'><button class='btn gold' type='button' id='materials-print'>Print this list</button> <a class='btn' href='#/'>Back to Home</a> <a class='btn' href='#/help'>Help</a></div>" +
+      "<p class='small muted no-print printed-on-screen'>Printed-on date appears on the printed page in Mountain Time.</p>" +
+      "<p class='print-only'>Printed on " + esc(fmtPrintedOn()) + ". App version " + esc(CFG.version) + ".</p>" +
+      "<h2>Official Training Log</h2>" +
+      table(official) +
+      "<h2>Additional items (not on the official Training Log)</h2>" +
+      table(additional) +
+      "</div>";
+    document.getElementById("materials-print").onclick = function () { window.print(); };
+  }
+
   function pageLabel() {
     var hsh = location.hash || "#/";
     var parts = hsh.replace(/^#\//, "").split("/");
@@ -729,6 +868,7 @@
     if (parts[0] === "modules") return "Modules";
     if (parts[0] === "admin") return "Trainer records";
     if (parts[0] === "tester-checklist") return "Tester Checklist";
+    if (parts[0] === "materials") return "Materials Index";
     if (parts[0] === "start") return "Get started";
     return "Home";
   }
@@ -747,7 +887,7 @@
     app.innerHTML = "<div class='card tester-checklist'><h1>Tester Checklist</h1>" +
       "<p class='muted'>Use this one-page list when you try the IBI training app. Records stay on this device. Send corrections with <b>Report a problem</b> (it emails know0necw@gmail.com and already includes the page name and app version).</p>" +
       "<ol class='checklist'>" +
-      "<li><b>Video plays.</b> Open a module that has a video (for example Liability or Federal Reciprocity Agreement). Confirm it starts, audio works, and full-screen works. If a page says <i>Being added in the final IBI version</i>, that is expected: those larger or pending videos, and J. J. Keller courses, will be added after the needed approvals.</li>" +
+      "<li><b>Video plays.</b> Open a module that has a video (for example Vehicle Backing or Night Driving). Confirm it starts, audio works, and full-screen works. If a page says <i>Being added in the final IBI version</i>, that is expected: those larger or pending videos, and J. J. Keller courses, will be added after the needed approvals.</li>" +
       "<li><b>Quiz scores.</b> Take a quiz. Confirm your score appears, a passing score is recorded, and a failing score can be retried. The pass mark is " + CFG.passMark + "%.</li>" +
       "<li><b>Downloads box.</b> On a module page, confirm the Downloads box lists the handouts for that topic. TSA Hazmat handouts should download on this tester. Other files may say they are available in the offline IBI copy.</li>" +
       "<li><b>Print Training Log.</b> Sign in as a trainee, complete at least one row, then open Training Log and click Print Training Log (or Save as PDF). Confirm the official 2-page layout, official Log wording and row order, date/score/PASS on completed rows, blanks on the rest, name and employee ID, signature lines, and a printed-on date in Mountain Time. The File line should tie the row to the Drive file title where one exists.</li>" +
@@ -771,8 +911,9 @@
       "<p>Progress is stored only in this browser on this computer (local storage). It is not stored on a company server. If the browser data is cleared, or if you use a different computer or browser, the on-screen history is gone. <b>The printed page or saved PDF is the audit record.</b> Email that PDF to " + esc(CFG.emailToNames) + " and keep a copy in the employee's personnel file. Use Export on this page or on Trainer Records to keep a JSON backup.</p>" +
       "<h3>Questions</h3><p>Branch Manager: Robert \"Chad\" Smith, (801) 972-5764, rsmith@ibiarmored.com<br>Manager of Safety and Administration: Tom Kyrk, (609) 883-1100, tkyrk@ibiarmored.com</p>" +
       "<h3>Trainer records</h3><p class='small'>Trainee records on this computer: " + Object.keys(db.trainees).length + ". A trainer can look up a trainee stored here and print or save their completion records." + (CFG.preview ? "" : " The supervisor PIN is required.") + "</p>" +
+      "<h3>Materials Index</h3><p>See the <a href='#/materials'>Materials Index</a> for a complete, printable list of every video, course, document, quiz, certificate, and handout, grouped by Training Log row. It also shows whether each item is on the tester link, in the offline copy, or being added after approval.</p>" +
       "<h3>Tester checklist</h3><p>If you are reviewing this app, use the <a href='#/tester-checklist'>Tester Checklist</a> for what to check (video, quiz, Downloads, printed Training Log, completion record, and names). Use <b>Report a problem</b> in the top menu to email know0necw@gmail.com. The message already includes the page name and app version.</p>" +
-      "<div class='btn-row'><a class='btn' href='#/admin'>Open trainer records</a> <a class='btn' href='#/tester-checklist'>Tester Checklist</a> <button class='btn small ghost' id='export-btn' type='button'>Export all records (JSON)</button></div></div>";
+      "<div class='btn-row'><a class='btn' href='#/admin'>Open trainer records</a> <a class='btn' href='#/materials'>Materials Index</a> <a class='btn' href='#/tester-checklist'>Tester Checklist</a> <button class='btn small ghost' id='export-btn' type='button'>Export all records (JSON)</button></div></div>";
     document.getElementById("export-btn").onclick = function () {
       if (window.IBI_APP.exportAllRecords) window.IBI_APP.exportAllRecords();
       else {
@@ -813,52 +954,43 @@
         "</div>";
     }
     h += "</div>";
-    function paintCourse() {
-      app.innerHTML = h;
-      scormListener = function (ev) {
-        var d = ev && ev.data;
-        if (!d || d.source !== "ibi-scorm") return;
-        var el = document.getElementById("scorm-status");
-        var scoreEl = document.getElementById("course-score");
-        var bits = [];
-        if (d.lesson_status) bits.push("Course status: " + d.lesson_status);
-        if (d.score !== "" && d.score != null) {
-          bits.push("Score: " + d.score);
-          if (scoreEl && (scoreEl.value === "" || scoreEl.value == null)) scoreEl.value = d.score;
-          var n = parseFloat(d.score);
-          if (!isNaN(n) && me()) {
-            var r = rec(m.id);
-            if (r.bestScore == null || n > r.bestScore) r.bestScore = Math.round(n);
-          }
+    app.innerHTML = h;
+    scormListener = function (ev) {
+      var d = ev && ev.data;
+      if (!d || d.source !== "ibi-scorm") return;
+      var el = document.getElementById("scorm-status");
+      var scoreEl = document.getElementById("course-score");
+      var bits = [];
+      if (d.lesson_status) bits.push("Course status: " + d.lesson_status);
+      if (d.score !== "" && d.score != null) {
+        bits.push("Score: " + d.score);
+        if (scoreEl && (scoreEl.value === "" || scoreEl.value == null)) scoreEl.value = d.score;
+        var n = parseFloat(d.score);
+        if (!isNaN(n) && me()) {
+          var r = rec(m.id);
+          if (r.bestScore == null || n > r.bestScore) r.bestScore = Math.round(n);
         }
-        if (el) el.textContent = bits.join("  ·  ");
-        var passed = d.lesson_status === "passed" || d.lesson_status === "completed";
-        if (passed && me()) {
-          var r2 = rec(m.id);
-          if (!r2.completedAt) { r2.completedAt = new Date().toISOString(); save(db); }
-        }
-      };
-      window.addEventListener("message", scormListener);
-      var btn = document.getElementById("mark-course");
-      if (btn) btn.onclick = function () {
-        var t = me(); if (!t) return;
-        var r = rec(m.id);
-        var raw = document.getElementById("course-score").value;
-        var n = raw === "" ? null : parseFloat(raw);
-        if (n != null && (isNaN(n) || n < 0 || n > 100)) { msg("Enter a score from 0 to 100, or leave it blank.", "bad"); return; }
-        r.completedAt = new Date().toISOString();
-        if (n != null) r.bestScore = Math.round(n);
-        save(db);
-        viewCourse(m.id);
-      };
-    }
-    if (CFG.preview) {
-      assetExists(m.courseUrl, paintCourse, function () {
-        app.innerHTML = "<p class='small'><a href='#/module/" + m.id + "'>&larr; Back to " + esc(m.title) + "</a></p><div class='card course-page'><h1>" + esc(m.title) + "</h1>" + pendingPlaceholder((m && m.previewNote) || "Being added in the final IBI version") + "</div>";
-      });
-    } else {
-      paintCourse();
-    }
+      }
+      if (el) el.textContent = bits.join("  ·  ");
+      var passed = d.lesson_status === "passed" || d.lesson_status === "completed";
+      if (passed && me()) {
+        var r2 = rec(m.id);
+        if (!r2.completedAt) { r2.completedAt = new Date().toISOString(); save(db); }
+      }
+    };
+    window.addEventListener("message", scormListener);
+    var btn = document.getElementById("mark-course");
+    if (btn) btn.onclick = function () {
+      var t = me(); if (!t) return;
+      var r = rec(m.id);
+      var raw = document.getElementById("course-score").value;
+      var n = raw === "" ? null : parseFloat(raw);
+      if (n != null && (isNaN(n) || n < 0 || n > 100)) { msg("Enter a score from 0 to 100, or leave it blank.", "bad"); return; }
+      r.completedAt = new Date().toISOString();
+      if (n != null) r.bestScore = Math.round(n);
+      save(db);
+      viewCourse(m.id);
+    };
   }
   var scormListener = null;
   function clearScorm() {
@@ -879,6 +1011,7 @@
     else if (parts[0] === "record") viewRecordRoute(parts[1]);
     else if (parts[0] === "admin") viewAdminRoute(parts[1]);
     else if (parts[0] === "help") viewHelp();
+    else if (parts[0] === "materials") viewMaterials();
     else if (parts[0] === "tester-checklist") viewTesterChecklist();
     else viewWelcome();
     window.scrollTo(0, 0);

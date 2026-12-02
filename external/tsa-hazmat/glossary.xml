@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<glossary>
+	<letter text="A">
+		<term text="attribute">
+			<definition>Tags may contain attributes. These attributes are settings that further define the tag. The value of the attribute always follows the equal sign.</definition>
+		</term>
+		<term text="ActionScript 2.0">
+			<definition>ActionScript 2.0 is the latest version of the scripting language for Flash. This version was released with Flash MX 2004.</definition>
+		</term>
+		<term text="ADL">
+			<definition>The organization that works to define the SCORM standard. The ADL web site contains a lot of information on SCORM www.adlnet.org</definition>
+		</term>
+	</letter>
+	<letter text="B">
+	</letter>
+	<letter text="C">
+		<term text="CDATA">
+			<definition><![CDATA[<p>A CDATA section lets you include HTML tags within an XML file. All tags included inside a CDATA section will display as HTML tags as long as Flash supports the tag. Here are some examples<br><br>Now here is a list:<ul><li>First Item</li><li>Second item</li><li>Third item</li></ul>And now we are at the end of this long bit of text.</p><p><span class="red">Here is some red text.</span></p>]]></definition>
+		</term>
+		<term text="CSS">
+			<definition>Cascading Style Sheet</definition>
+		</term>
+		<term text="Control files">
+			<definition>The manifest file requires 4 control files so the LMS can parse the information. Each control file ends with a .xsd extension.</definition>
+		</term>
+	</letter>
+	<letter text="D">
+	</letter>
+	<letter text="E"></letter>
+	<letter text="F">
+		<term text="frames per second">
+			<definition>A Flash movie consists of frames. When you create a Flash movie you determine how many of those frames should show each second. That setting is called frames per second.</definition>
+		</term>
+	</letter>
+	<letter text="G"></letter>
+	<letter text="H"></letter>
+	<letter text="I">
+		<term text="Index">
+			<definition>The Flash toolkit comes with a topic index. The learner can click pages on the topic index to go directly to that section of the course. This is similar to a course menu.</definition>
+		</term>
+	</letter>
+	<letter text="J"></letter>
+	<letter text="K"></letter>
+	<letter text="L">
+		<term text="LMS">
+			<definition>Learning Management System</definition>
+		</term>
+	</letter>
+	<letter text="M">
+		<term text="Movie Controller">
+			<definition>The movie controller lets you control how the movie plays. It contains a pause and play button, a rewind button, a scrubber to move to any part of the movie and a counter so you know the total length of the movie.</definition>
+		</term>
+		<term text="Manifest File">
+			<definition>An XML file that controls a SCORM course. This file provides information to the LMS about the structure and content of a course.</definition>
+		</term>
+		<term text="Metadata">
+			<definition>Data that describes the course.</definition>
+		</term>
+	</letter>
+	<letter text="N">
+		<term text="nest">
+			<definition>To place topic tags within topic tags</definition>
+		</term>
+	</letter>
+	<letter text="O"></letter>
+	<letter text="P"></letter>
+	<letter text="Q"></letter>
+	<letter text="R">
+		<term text="Root tag">
+			<definition>The first tag in an XML file.</definition>
+		</term>
+		<term text="Resources">
+			<definition>In a SCO resorces are all the supporting files that are required to display the content in the SCO.</definition>
+		</term>
+	</letter>
+	<letter text="S">
+		<term text="SWF">
+			<definition>The published, playable version of a Flash movie. Files of this type come with a .swf extension.</definition>
+		</term>
+		<term text="SCORM">
+			<definition>Sharable Content Object Reference Model.</definition>
+		</term>
+		<term text="SCO">
+			<definition>Sharable Content Object</definition>
+		</term>
+	</letter>
+	<letter text="T">
+		<term text="Tracking">
+			<definition>An attribute that lets you indicate whether to use the SCORM functionality or not.</definition>
+		</term>
+		<term text="Template">
+			<definition>Flash comes with default publishing templates. These templates include HTML files that contain code. In the case of SCORM the code inlcuded in the HTML file is necessary to communicate with a SCORM conformant LMS.</definition>
+		</term>
+	</letter>
+	<letter text="U"></letter>
+	<letter text="V"></letter>
+	<letter text="W"></letter>
+	<letter text="X">
+		<term text="XML">
+			<definition>Xtensible Markup Language</definition>
+		</term>
+	</letter>
+	<letter text="Y"></letter>
+	<letter text="Z"></letter>
+</glossary>
